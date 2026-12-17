@@ -556,8 +556,7 @@ export default function HomePage() {
                 id="verification-heading"
                 className="mt-3 text-3xl sm:text-4xl"
               >
-                Clear recommendations, with the evidence behind them.
-                accountable.
+                I show the evidence behind my recommendations.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
                 I make assumptions visible, connect recommendations to evidence, and explain what the available information can—and cannot—show.
