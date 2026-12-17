@@ -1,25 +1,46 @@
 import type { Metadata } from "next";
+import ContactSection from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Discuss product positioning, go-to-market strategy or a growth decision with Emmanuel Ideh.",
+  title: "Contact & Collaboration",
+  description:
+    "Discuss product positioning, customer research, go-to-market strategy, marketing analytics, or product & growth roles with Emmanuel Ideh.",
 };
 
-export default function Contact() {
+interface ContactPageProps {
+  searchParams: Promise<{ topic?: string | string[] }>;
+}
+
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const resolved = await searchParams;
+  const rawTopic = resolved?.topic;
+  const topic = Array.isArray(rawTopic) ? rawTopic[0] : rawTopic;
+
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:px-10">
-      <div className="max-w-3xl">
-        <p className="eyebrow text-bronze">Contact</p>
-        <h1 className="mt-4 text-4xl sm:text-5xl">What is live, and what is not pulling in one direction?</h1>
-        <p className="prose-width mt-6 text-lg leading-8 text-near-black/75">
-          Share the product, campaign or growth decision you are working through. I will start with the evidence you already have.
-        </p>
-        <div className="mt-9 flex flex-wrap gap-4">
-          <a className="button-dark" href="mailto:emmanuel.ideh@10x.ai">Email Emmanuel <span aria-hidden="true">↗</span></a>
-          <a className="button-outline-dark" href="https://calendly.com/idehanechilexemmanuel/30min" target="_blank" rel="noopener noreferrer">Book a call</a>
+    <div>
+      {/* Header */}
+      <section className="dark-editorial-grid border-b border-navy/20 py-16 text-paper sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <p className="eyebrow text-bronze-light">
+            Contact &amp; Collaboration
+          </p>
+          <h1 className="mt-4 max-w-3xl text-4xl leading-[1.08] text-paper sm:text-5xl">
+            Let&apos;s turn your existing evidence into the{" "}
+            <span className="italic text-bronze-light">right next move.</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-paper/78 sm:text-lg">
+            Reach out for consulting engagements, positioning and GTM sprints,
+            marketing analytics audits, or Product &amp; Growth Strategy roles.
+          </p>
         </div>
-        <p className="mt-8 text-sm text-near-black/60"><a className="underline underline-offset-4" href="mailto:emmanuel.ideh@10x.ai">emmanuel.ideh@10x.ai</a></p>
-      </div>
+      </section>
+
+      {/* Interactive Contact & Direct Links */}
+      <section className="editorial-grid-bg py-18 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <ContactSection key={topic ?? "general"} initialTopic={topic} />
+        </div>
+      </section>
     </div>
   );
 }
