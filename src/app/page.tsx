@@ -18,7 +18,6 @@ import {
   COLLABORATION_SERVICES,
 } from "@/data/portfolioData";
 import HeroDecisionSystem from "@/components/HeroDecisionSystem";
-import StrategicFrameworks from "@/components/StrategicFrameworks";
 import CaseStudyVisual from "@/components/CaseStudyVisual";
 import InsightsShowcase from "@/components/InsightsShowcase";
 import ContactSection from "@/components/ContactSection";
@@ -274,15 +273,13 @@ export default function HomePage() {
             </div>
             <div className="max-w-md">
               <p className="text-sm leading-relaxed text-ink-secondary">
-                Every capability follows the same commercial logic: identify the
-                underlying business problem, apply a rigorous analytical approach,
-                and ship practical deliverables.
+                I help teams understand the problem, choose what to focus on, and put the next steps into action.
               </p>
               <Link
                 href="/expertise"
                 className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy hover:text-bronze"
               >
-                <span>Deep-dive into capabilities &amp; deliverables</span>
+                <span>Explore how I can help</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -313,43 +310,29 @@ export default function HomePage() {
                       {cap.subtitle}
                     </p>
 
-                    <div className="mt-5 space-y-3.5 text-xs leading-relaxed text-ink-secondary">
-                      <div>
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-navy">
-                          Business Problem:{" "}
-                        </span>
-                        <span>{cap.problem}</span>
+                    <details className="mt-5 border-t border-navy/10 pt-4">
+                      <summary className="cursor-pointer text-sm font-semibold text-navy underline decoration-bronze underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze">
+                        What this can include
+                      </summary>
+                      <div className="mt-4 space-y-3.5 text-xs leading-relaxed text-ink-secondary">
+                        <p>{cap.problem}</p>
+                        <p>{cap.approach}</p>
+                        <div className="border-t border-navy/10 pt-3">
+                          <p className="font-semibold text-navy">Examples of useful outputs</p>
+                          <ul className="mt-2 space-y-1.5 text-xs text-navy">
+                            {cap.deliverables.slice(0, 3).map((d) => (
+                              <li key={d} className="flex items-start gap-2">
+                                <span className="mt-1.5 h-1 w-1 shrink-0 bg-bronze" />
+                                <span>{d}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <p className="border-l-2 border-bronze bg-stone/60 p-3.5 text-ink">
+                          {cap.outcome}
+                        </p>
                       </div>
-                      <div>
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-navy">
-                          Strategic Approach:{" "}
-                        </span>
-                        <span>{cap.approach}</span>
-                      </div>
-                    </div>
-
-                    <div className="mt-5 border-t border-navy/10 pt-4">
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
-                        Key Deliverables
-                      </p>
-                      <ul className="mt-2 space-y-1.5 text-xs text-navy">
-                        {cap.deliverables.slice(0, 3).map((d) => (
-                          <li key={d} className="flex items-start gap-2">
-                            <span className="mt-1.5 h-1 w-1 shrink-0 bg-bronze" />
-                            <span>{d}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 border-t border-navy/10 bg-stone/60 p-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-bronze">
-                      Target Outcome
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-ink">
-                      {cap.outcome}
-                    </p>
+                    </details>
                   </div>
                 </article>
               </Reveal>
@@ -524,11 +507,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* =========================================================
-          G. STRATEGIC FRAMEWORKS & METHODOLOGIES
-          ========================================================= */}
-      <StrategicFrameworks />
 
       {/* =========================================================
           H. INSIGHTS & THOUGHT LEADERSHIP
