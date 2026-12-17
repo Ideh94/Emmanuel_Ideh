@@ -85,6 +85,14 @@ h4 {
   letter-spacing: -0.018em;
 }
 
+/* Maintain contrast for headings inside the dark editorial hero. */
+.dark-editorial-grid h1,
+.dark-editorial-grid h2,
+.dark-editorial-grid h3,
+.dark-editorial-grid h4 {
+  color: var(--bg-paper);
+}
+
 ::selection {
   background-color: rgba(140, 94, 42, 0.18);
   color: var(--navy-deep);
