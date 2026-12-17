@@ -1,709 +1,213 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ShieldCheck,
-  CheckCircle2,
-  FileCheck2,
-  Award,
-} from "lucide-react";
-import {
-  BRAND_PROFILE,
-  BRAND_PRINCIPLES,
-  CREDIBILITY_SNAPSHOT,
-  ABOUT_NARRATIVE,
-  CAPABILITIES,
-  CASE_STUDIES,
-  COLLABORATION_SERVICES,
-} from "@/data/portfolioData";
-import HeroDecisionSystem from "@/components/HeroDecisionSystem";
-import CaseStudyVisual from "@/components/CaseStudyVisual";
-import InsightsShowcase from "@/components/InsightsShowcase";
-import ContactSection from "@/components/ContactSection";
-import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Emmanuel Ideh | Product & Growth Strategist",
   description:
-    "I help businesses understand their customers, position their products effectively, and build growth strategies grounded in evidence rather than assumptions.",
+    "I help founders and teams understand what customers need, explain what makes their product valuable, and decide what to do next to grow.",
 };
 
+const waysToHelp = [
+  {
+    number: "01",
+    title: "Make your offer clearer",
+    text: "Find the words and position that help the right people understand why your product matters.",
+  },
+  {
+    number: "02",
+    title: "Understand your customers",
+    text: "Bring customer feedback, campaign activity and business records into one useful picture.",
+  },
+  {
+    number: "03",
+    title: "Choose what to do next",
+    text: "Turn what you know into a focused plan for reaching, converting and keeping customers.",
+  },
+];
+
+const selectedWork = [
+  {
+    title: "Ushay’s World",
+    type: "Business evidence review",
+    description:
+      "A preliminary review of business records and growth assumptions before investment decisions.",
+    detail:
+      "The work was an initial review of records and growth assumptions. It was not a formal audit, and no investment or growth outcome is claimed.",
+  },
+  {
+    title: "ChopDeck",
+    type: "Food and hospitality",
+    description:
+      "A clearer, more inviting way to present recognizable menu items and meal combinations.",
+    detail:
+      "The presentation keeps familiar dishes and meal combinations easy to browse. No sales or engagement results are claimed.",
+  },
+  {
+    title: "Search visibility review",
+    type: "Product discovery",
+    description:
+      "A small, directional review of how products appeared in category roundups used by buyers.",
+    detail:
+      "The review compared two anonymized products across a small set of searches. It surfaced category-description questions to investigate; no results after changes were measured.",
+  },
+];
+
 export default function HomePage() {
-  const featuredCases = CASE_STUDIES.slice(0, 4);
-
   return (
-    <div>
-      {/* =========================================================
-          B. HERO SECTION
-          ========================================================= */}
-      <section
-        aria-labelledby="hero-heading"
-        className="dark-editorial-grid relative overflow-hidden border-b border-navy/20 text-paper"
-      >
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.16fr_0.84fr] lg:gap-14">
-            {/* Left Column: Core Positioning & Actions */}
-            <div>
-              <div className="inline-flex flex-wrap items-center gap-2.5 border border-bronze-light/35 bg-navy-mid/60 px-3.5 py-1.5">
-                <span
-                  className="signal-dot h-2 w-2 rounded-full bg-bronze-light"
-                  aria-hidden="true"
-                />
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-bronze-light">
-                  Emmanuel Ideh (EI) · Product &amp; Growth Strategist
-                </span>
-              </div>
-
-              <h1
-                id="hero-heading"
-                className="mt-6 text-4xl leading-[1.06] text-paper sm:text-5xl lg:text-[3.65rem]"
-              >
-                I help teams make clearer product and growth decisions.{" "}
-                <span className="italic text-bronze-light">
-                  Strategy before tactics.
-                </span>
-              </h1>
-
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/85 sm:text-xl">
-                I work with founders and product teams to understand customers, sharpen product positioning, and choose practical ways to grow.
-              </p>
-
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/68 sm:text-base">
-                The work begins with a simple question: what do customers need, and what does the evidence tell us to do next?
-              </p>
-
-              {/* Primary CTAs */}
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link href="/case-studies" className="btn-primary-light">
-                  <span>See selected work</span>
-                  <ArrowUpRight className="h-4 w-4 text-navy" aria-hidden="true" />
-                </Link>
-                <Link href="/contact" className="btn-secondary-light">
-                  <span>Start a conversation</span>
-                  <ArrowRight className="h-4 w-4 text-bronze-light" aria-hidden="true" />
-                </Link>
-              </div>
-
-              {/* Discipline Strip */}
-              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-paper/14 pt-6 sm:grid-cols-4">
-                {[
-                  { code: "01", label: "Understand customer needs" },
-                  { code: "02", label: "Clarify the product message" },
-                  { code: "03", label: "Choose growth priorities" },
-                  { code: "04", label: "Measure what matters" },
-                ].map((item) => (
-                  <div key={item.code}>
-                    <span className="font-mono text-[10px] text-bronze-light">
-                      {item.code} {"//"}
-                    </span>
-                    <p className="mt-0.5 text-xs font-medium text-paper/85">
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
+    <div className="bg-paper">
+      <section className="dark-editorial-grid relative overflow-hidden border-b border-paper/10 text-paper">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16 lg:px-10">
+          <div>
+            <p className="eyebrow text-bronze-light">Product &amp; Growth Strategist</p>
+            <h1 className="mt-5 max-w-3xl font-heading text-5xl leading-[1.04] sm:text-6xl">
+              Make your next move clearer.
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-paper/80 sm:text-xl">
+              I help founders and teams understand what customers need, explain what makes their product valuable, and decide what to do next to grow.
+            </p>
+            <p className="mt-5 text-sm font-medium tracking-wide text-paper/65">
+              Evidence over assumption. Strategy before tactics.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/contact" className="btn-primary-light">
+                Let’s talk <span aria-hidden="true">↗</span>
+              </Link>
+              <a href="#work" className="btn-secondary-light">
+                See selected work <span aria-hidden="true">↓</span>
+              </a>
             </div>
-
-            {/* Right Column: Interactive Decision Architecture System */}
-            <HeroDecisionSystem />
           </div>
+
+          <aside
+            className="rounded-xl border border-bronze-light/35 bg-navy-deep/45 p-5 sm:p-6"
+            aria-label="A clear way forward"
+          >
+            <p className="eyebrow text-paper/65">A clear way forward</p>
+            <ol className="mt-5 space-y-5">
+              <li className="flex gap-4 border-b border-paper/10 pb-5">
+                <span className="font-mono text-xs text-bronze-light">01</span>
+                <div>
+                  <h2 className="text-lg font-semibold text-paper">Listen</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-paper/70">
+                    Start with your customers and what you already know.
+                  </p>
+                </div>
+              </li>
+              <li className="flex gap-4 border-b border-paper/10 pb-5">
+                <span className="font-mono text-xs text-bronze-light">02</span>
+                <div>
+                  <h2 className="text-lg font-semibold text-paper">Find the focus</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-paper/70">
+                    Work out what matters most and why.
+                  </p>
+                </div>
+              </li>
+              <li className="flex gap-4">
+                <span className="font-mono text-xs text-bronze-light">03</span>
+                <div>
+                  <h2 className="text-lg font-semibold text-paper">Move with purpose</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-paper/70">
+                    Choose a practical next step and how to learn from it.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </aside>
         </div>
       </section>
 
-      {/* =========================================================
-          C. CREDIBILITY & PROFESSIONAL SNAPSHOT
-          ========================================================= */}
       <section
-        aria-labelledby="credibility-heading"
-        className="border-b border-navy/12 bg-stone py-14 sm:py-18"
+        className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
+        aria-labelledby="help-heading"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-4 border-b border-navy/12 pb-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="eyebrow text-bronze">
-                At a glance
+        <div className="grid gap-4 sm:grid-cols-[1fr_0.7fr] sm:items-end">
+          <div>
+            <p className="eyebrow text-bronze">How I can help</p>
+            <h2 id="help-heading" className="mt-3 max-w-2xl font-heading text-3xl sm:text-4xl">
+              Good strategy starts with a useful question.
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
+            The work is practical: understand the situation, find the real decision, and give the team a way forward.
+          </p>
+        </div>
+        <div className="mt-9 grid gap-4 md:grid-cols-3">
+          {waysToHelp.map((item) => (
+            <article
+              key={item.number}
+              className="surface-card-interactive h-full rounded-xl border border-navy/12 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-bronze/50 hover:shadow-lg"
+            >
+              <p className="font-mono text-xs font-semibold tracking-wider text-bronze">
+                {item.number}
               </p>
-              <h2 id="credibility-heading" className="mt-2 text-2xl sm:text-3xl">
-                A practical mix of research, positioning, and growth strategy.
+              <h3 className="mt-5 font-heading text-2xl leading-snug">{item.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-ink-secondary">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="work"
+        className="scroll-mt-20 border-y border-navy/10 bg-stone"
+        aria-labelledby="work-heading"
+      >
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow text-bronze">Selected work</p>
+              <h2 id="work-heading" className="mt-3 font-heading text-3xl sm:text-4xl">
+                A few examples of the work.
               </h2>
             </div>
             <Link
-              href="/about#credentials"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy hover:text-bronze"
+              href="/case-studies"
+              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-navy underline decoration-bronze underline-offset-4 hover:text-bronze"
             >
-              <span>Full Experience &amp; Certifications</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Explore all projects <span aria-hidden="true">↗</span>
             </Link>
           </div>
 
-          {/* 4 Verified Snapshot Figures */}
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {CREDIBILITY_SNAPSHOT.metrics.map((metric, idx) => (
-              <Reveal key={metric.label} delayMs={idx * 60}>
-                <div className="surface-card h-full p-5">
-                  <p className="font-heading text-3xl text-navy sm:text-4xl">
-                    {metric.value}
-                  </p>
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-bronze">
-                    {metric.label}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                    {metric.detail}
-                  </p>
-                </div>
-              </Reveal>
+          <div className="mt-9 grid gap-4 md:grid-cols-3">
+            {selectedWork.map((item) => (
+              <article
+                key={item.title}
+                className="flex h-full flex-col rounded-xl border border-navy/12 bg-paper p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-bronze/50 hover:shadow-lg"
+              >
+                <p className="eyebrow text-bronze">{item.type}</p>
+                <h3 className="mt-5 font-heading text-2xl">{item.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-ink-secondary">
+                  {item.description}
+                </p>
+                <details className="mt-5 border-t border-navy/12 pt-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-navy underline decoration-bronze underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze">
+                    Read what I did
+                    <span aria-hidden="true" className="text-lg no-underline">＋</span>
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-ink-secondary">{item.detail}</p>
+                </details>
+              </article>
             ))}
           </div>
-
-          {/* Verified Organizations Ledger */}
-          <div className="mt-8 border border-navy/12 bg-paper p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                Organizations &amp; Operating Context
-              </span>
-              <span className="font-mono text-[11px] text-bronze">
-                Experience & operating context
-              </span>
-            </div>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {CREDIBILITY_SNAPSHOT.organizations.map((org) => (
-                <div
-                  key={org.name}
-                  className="border-l-2 border-navy/20 pl-3.5 transition-colors hover:border-bronze"
-                >
-                  <p className="text-sm font-semibold text-navy">{org.name}</p>
-                  <p className="mt-0.5 text-xs text-ink-secondary">{org.role}</p>
-                  <p className="mt-1 font-mono text-[10px] text-ink-muted">
-                    {org.period}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <p className="mt-5 max-w-3xl text-xs leading-5 text-ink-muted">
+            Each example is clear about its evidence and limits. Project details are shared only where they can be shared responsibly.
+          </p>
         </div>
       </section>
 
-      {/* =========================================================
-          D. ABOUT EMMANUEL & BRAND PRINCIPLES
-          ========================================================= */}
-      <section
-        id="about"
-        aria-labelledby="about-heading"
-        className="editorial-grid-bg border-b border-navy/12 py-20 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-            <Reveal>
-              <p className="eyebrow text-bronze">{ABOUT_NARRATIVE.eyebrow}</p>
-              <h2
-                id="about-heading"
-                className="mt-3 text-3xl sm:text-4xl lg:text-[2.6rem]"
-              >
-                {ABOUT_NARRATIVE.headline}
-              </h2>
-
-              <p className="mt-6 text-base font-medium leading-relaxed text-navy sm:text-lg">
-                {ABOUT_NARRATIVE.lead}
-              </p>
-
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                {ABOUT_NARRATIVE.paragraphs.slice(0, 2).map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link href="/about" className="btn-secondary-dark">
-                  <span>About Emmanuel</span>
-                  <ArrowRight className="h-4 w-4 text-bronze" aria-hidden="true" />
-                </Link>
-                <a
-                  href={BRAND_PROFILE.cvPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2 py-2 font-mono text-xs uppercase tracking-wider text-bronze hover:text-navy"
-                >
-                  <span>Download CV (PDF)</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </Reveal>
-
-            {/* Right: Three Brand Principles (Authority, Authenticity, Audacity) */}
-            <div className="flex flex-col justify-between gap-4">
-              {BRAND_PRINCIPLES.map((principle, idx) => (
-                <Reveal key={principle.code} delayMs={idx * 80}>
-                  <div className="surface-card p-6 sm:p-7">
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
-                      {principle.code}
-                    </p>
-                    <h3 className="mt-2 text-xl text-navy sm:text-2xl">
-                      {principle.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                      {principle.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+      <section className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-16 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-20 lg:px-10">
+        <div>
+          <p className="eyebrow text-bronze">Have a decision in front of you?</p>
+          <h2 className="mt-3 max-w-2xl font-heading text-3xl sm:text-4xl">
+            Let’s make the next step easier to see.
+          </h2>
+          <p className="mt-3 text-ink-secondary">
+            Tell me what you’re working through. We can start there.
+          </p>
         </div>
-      </section>
-
-      {/* =========================================================
-          E. EXPERTISE & CAPABILITIES
-          ========================================================= */}
-      <section
-        id="expertise"
-        aria-labelledby="expertise-heading"
-        className="border-b border-navy/12 bg-paper py-20 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="eyebrow text-bronze">Expertise &amp; Capabilities</p>
-              <h2
-                id="expertise-heading"
-                className="mt-3 text-3xl sm:text-4xl lg:text-[2.65rem]"
-              >
-                Practical support across research, positioning, launches, and growth.
-              </h2>
-            </div>
-            <div className="max-w-md">
-              <p className="text-sm leading-relaxed text-ink-secondary">
-                I help teams understand the problem, choose what to focus on, and put the next steps into action.
-              </p>
-              <Link
-                href="/expertise"
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy hover:text-bronze"
-              >
-                <span>Explore how I can help</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {CAPABILITIES.map((cap, idx) => (
-              <Reveal key={cap.id} delayMs={idx * 50}>
-                <article className="surface-card surface-card-interactive flex h-full flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <div className="flex items-center justify-between border-b border-navy/10 pb-3.5">
-                      <span className="font-mono text-xs font-semibold text-bronze">
-                        {cap.number} {"//"} CAPABILITY
-                      </span>
-                      <Link
-                        href={`/expertise#${cap.id}`}
-                        aria-label={`Explore ${cap.title}`}
-                        className="text-ink-muted hover:text-navy"
-                      >
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                    </div>
-
-                    <h3 className="mt-4 text-2xl leading-snug text-navy">
-                      {cap.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs font-medium text-bronze">
-                      {cap.subtitle}
-                    </p>
-
-                    <details className="mt-5 border-t border-navy/10 pt-4">
-                      <summary className="cursor-pointer text-sm font-semibold text-navy underline decoration-bronze underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze">
-                        What this can include
-                      </summary>
-                      <div className="mt-4 space-y-3.5 text-xs leading-relaxed text-ink-secondary">
-                        <p>{cap.problem}</p>
-                        <p>{cap.approach}</p>
-                        <div className="border-t border-navy/10 pt-3">
-                          <p className="font-semibold text-navy">Examples of useful outputs</p>
-                          <ul className="mt-2 space-y-1.5 text-xs text-navy">
-                            {cap.deliverables.slice(0, 3).map((d) => (
-                              <li key={d} className="flex items-start gap-2">
-                                <span className="mt-1.5 h-1 w-1 shrink-0 bg-bronze" />
-                                <span>{d}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <p className="border-l-2 border-bronze bg-stone/60 p-3.5 text-ink">
-                          {cap.outcome}
-                        </p>
-                      </div>
-                    </details>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          F. FEATURED PROJECTS & CASE STUDIES
-          ========================================================= */}
-      <section
-        id="projects"
-        aria-labelledby="projects-heading"
-        className="border-b border-navy/12 bg-stone py-20 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="eyebrow text-bronze">
-                Selected work
-              </p>
-              <h2
-                id="projects-heading"
-                className="mt-3 text-3xl sm:text-4xl lg:text-[2.65rem]"
-              >
-                Examples of how I approach product and growth challenges.
-              </h2>
-            </div>
-            <div className="max-w-md">
-              <p className="text-sm leading-relaxed text-ink-secondary">
-                Explore selected projects and see the questions, approach, and learning behind each one.
-              </p>
-              <Link
-                href="/case-studies"
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy hover:text-bronze"
-              >
-                <span>Explore all projects</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-12 space-y-8">
-            {featuredCases.map((project, idx) => (
-              <Reveal key={project.id} delayMs={idx * 60}>
-                <article className="surface-card p-6 sm:p-8 lg:p-10">
-                  {/* Top Metadata Row */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-navy/12 pb-4">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-mono text-xs font-semibold text-bronze">
-                        CASE {project.number}
-                      </span>
-                      <span className="text-navy/25">|</span>
-                      <span className="font-mono text-xs uppercase tracking-wider text-ink-secondary">
-                        {project.pillar}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="border border-navy/20 bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-navy">
-                        {project.status}
-                      </span>
-                      <span className="evidence-pill border-bronze/45 bg-bronze/8 text-bronze">
-                        {project.evidenceTag}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Title & Context */}
-                  <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-                    <div>
-                      <p className="font-mono text-xs text-ink-muted">
-                        {project.organization} · {project.timeframe}
-                      </p>
-                      <h3 className="mt-2 text-2xl text-navy sm:text-3xl">
-                        {project.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                        {project.summary}
-                      </p>
-
-                      <div className="mt-5 space-y-3 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                        <p>
-                          <strong className="font-semibold text-navy">
-                            Problem / Opportunity:{" "}
-                          </strong>
-                          {project.problem}
-                        </p>
-                        <p>
-                          <strong className="font-semibold text-navy">
-                            Research &amp; Strategic Approach:{" "}
-                          </strong>
-                          {project.research}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Execution & Status Column */}
-                    <div className="flex flex-col justify-between border-t border-navy/10 pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                      <div>
-                        <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-navy">
-                          Execution &amp; Deliverables
-                        </p>
-                        <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                          {project.execution.slice(0, 3).map((step) => (
-                            <li key={step} className="flex items-start gap-2.5">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-bronze" />
-                              <span>{step}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="mt-6 border-l-2 border-bronze bg-paper p-4">
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-bronze">
-                          Results, Scope &amp; Honest Limits
-                        </p>
-                        <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
-                          {project.progressAndLimits}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bespoke Visual Schematic */}
-                  <div className="mt-8">
-                    <CaseStudyVisual type={project.visualType} />
-                  </div>
-
-                  {/* Tooling & Deep-Dive Link */}
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-navy/10 pt-4">
-                    <div className="flex flex-wrap gap-2">
-                      {project.tools.map((tool) => (
-                        <span
-                          key={tool}
-                          className="border border-navy/14 bg-paper px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
-                        >
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
-
-                    <Link
-                      href={`/case-studies#${project.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:text-bronze"
-                    >
-                      <span>Open full case file</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-navy/15 bg-paper p-6">
-            <div>
-              <p className="font-heading text-xl text-navy">
-                Also documented in the full archive: Enterprise BI at CVA Multi
-                Services &amp; Weighted Positioning Matrix
-              </p>
-              <p className="mt-1 text-xs text-ink-secondary">
-                Plus an interactive Citation Snapshot prototype for testing
-                buying-intent queries.
-              </p>
-            </div>
-            <Link href="/case-studies" className="btn-primary-dark">
-              <span>Explore All 6 Case Studies</span>
-              <ArrowUpRight className="h-4 w-4 text-bronze-light" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          H. INSIGHTS & THOUGHT LEADERSHIP
-          ========================================================= */}
-      <section
-        id="insights"
-        aria-labelledby="insights-heading"
-        className="border-b border-navy/12 bg-paper py-20 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl">
-            <p className="eyebrow text-bronze">
-              Notes &amp; ideas
-            </p>
-            <h2
-              id="insights-heading"
-              className="mt-3 text-3xl sm:text-4xl lg:text-[2.65rem]"
-            >
-              Thoughts on customers, product positioning, and growth.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
-              Short, practical notes for people building and growing products.
-            </p>
-          </div>
-
-          <div className="mt-10">
-            <InsightsShowcase />
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          I. VERIFICATION & CREDIBILITY LEDGER
-          (Honest Credibility Alternative to Fictional Testimonials)
-          ========================================================= */}
-      <section
-        aria-labelledby="verification-heading"
-        className="border-b border-navy/12 bg-stone py-20 sm:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-            <div>
-              <p className="eyebrow text-bronze">
-                How I work
-              </p>
-              <h2
-                id="verification-heading"
-                className="mt-3 text-3xl sm:text-4xl"
-              >
-                I show the evidence behind my recommendations.
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                I make assumptions visible, connect recommendations to evidence, and explain what the available information can—and cannot—show.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href={BRAND_PROFILE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary-dark"
-                >
-                  <span>Verify Profile on LinkedIn</span>
-                  <ArrowUpRight className="h-4 w-4 text-bronze" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                {
-                  icon: ShieldCheck,
-                  title: "Explicit Evidence Classification",
-                  detail:
-                    "Every strategic claim in my briefs and case files is tagged as Measured, Supported, Directional, or Estimate—eliminating silent guesswork.",
-                },
-                {
-                  icon: FileCheck2,
-                  title: "Documented Methodological Limits",
-                  detail:
-                    "Public audits disclose sample sizes, proxy methods, and unmeasured post-handoff outcomes so you can judge analytical rigor directly.",
-                },
-                {
-                  icon: CheckCircle2,
-                  title: "Live Source Verification Gate",
-                  detail:
-                    "AI workflows accelerate synthesis, never replace verification. Directory listings, roundups, and datasets are checked at the primary source.",
-                },
-                {
-                  icon: Award,
-                  title: "Verified Credentials & Code",
-                  detail:
-                    "B.Sc. Mathematics & Computer Science (UniPort), 3+ years BI practice, 9 Anthropic AI Fluency certificates, and inspectable repositories.",
-                },
-              ].map((anchor) => {
-                const Icon = anchor.icon;
-                return (
-                  <div key={anchor.title} className="surface-card p-6">
-                    <Icon className="h-5 w-5 text-bronze" aria-hidden="true" />
-                    <h3 className="mt-3 text-lg text-navy">{anchor.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                      {anchor.detail}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          J. COLLABORATION & SERVICES
-          ========================================================= */}
-      <section
-        id="services"
-        aria-labelledby="services-heading"
-        className="border-b border-navy/12 bg-paper py-20 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="eyebrow text-bronze">Collaboration &amp; Services</p>
-              <h2
-                id="services-heading"
-                className="mt-3 text-3xl sm:text-4xl lg:text-[2.65rem]"
-              >
-                Ways we can work together on positioning, research, and growth.
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-ink-secondary">
-              Available for focused consulting sprints, ongoing strategic
-              advisory, and full-time Product Marketing, Growth Strategy, or
-              Marketing Analytics roles.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {COLLABORATION_SERVICES.map((service, idx) => (
-              <Reveal key={service.id} delayMs={idx * 60}>
-                <div className="surface-card surface-card-interactive flex h-full flex-col justify-between p-6 sm:p-8">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-semibold text-bronze">
-                        ENGAGEMENT {service.number}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                        Consulting · Advisory · Embedded
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 text-2xl text-navy">{service.title}</h3>
-                    <p className="mt-2 text-xs font-medium text-bronze">
-                      Best for: {service.bestFor}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                      {service.problemSolved}
-                    </p>
-
-                    <ul className="mt-5 space-y-2 border-t border-navy/10 pt-4 text-xs text-navy">
-                      {service.scope.map((s) => (
-                        <li key={s} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-bronze" />
-                          <span>{s}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-6 pt-4">
-                    <Link
-                      href={`/contact?topic=${encodeURIComponent(
-                        service.inquiryPreset
-                      )}`}
-                      className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-navy transition-colors hover:text-bronze"
-                    >
-                      <span>Discuss this scope</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          K. CONTACT & CONVERSION SECTION
-          ========================================================= */}
-      <section
-        id="contact"
-        aria-label="Contact and inquiry form"
-        className="editorial-grid-bg py-20 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <ContactSection />
-        </div>
+        <Link href="/contact" className="btn-primary-dark w-fit">
+          Get in touch <span aria-hidden="true">↗</span>
+        </Link>
       </section>
     </div>
   );
