@@ -60,35 +60,28 @@ export default function HomePage() {
                 id="hero-heading"
                 className="mt-6 text-4xl leading-[1.06] text-paper sm:text-5xl lg:text-[3.65rem]"
               >
-                Evidence over assumption.{" "}
+                I help teams make clearer product and growth decisions.{" "}
                 <span className="italic text-bronze-light">
                   Strategy before tactics.
                 </span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/85 sm:text-xl">
-                {BRAND_PROFILE.centralThesis}
+                I work with founders and product teams to understand customers, sharpen product positioning, and choose practical ways to grow.
               </p>
 
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/68 sm:text-base">
-                Working with ambitious founders, product teams, and growth-led
-                businesses at the intersection of{" "}
-                <strong className="font-medium text-paper">
-                  customer research, product positioning, go-to-market strategy,
-                  and data analytics
-                </strong>
-                —turning what your customers, campaigns, and numbers already show
-                into commercial decisions your team can defend.
+                The work begins with a simple question: what do customers need, and what does the evidence tell us to do next?
               </p>
 
               {/* Primary CTAs */}
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Link href="/case-studies" className="btn-primary-light">
-                  <span>Explore My Work</span>
+                  <span>See selected work</span>
                   <ArrowUpRight className="h-4 w-4 text-navy" aria-hidden="true" />
                 </Link>
                 <Link href="/contact" className="btn-secondary-light">
-                  <span>Let&apos;s Work Together</span>
+                  <span>Start a conversation</span>
                   <ArrowRight className="h-4 w-4 text-bronze-light" aria-hidden="true" />
                 </Link>
               </div>
@@ -96,10 +89,10 @@ export default function HomePage() {
               {/* Discipline Strip */}
               <div className="mt-10 grid grid-cols-2 gap-4 border-t border-paper/14 pt-6 sm:grid-cols-4">
                 {[
-                  { code: "01", label: "Product Positioning" },
-                  { code: "02", label: "Customer Research" },
-                  { code: "03", label: "GTM & Growth Systems" },
-                  { code: "04", label: "SQL · Python · Power BI" },
+                  { code: "01", label: "Understand customer needs" },
+                  { code: "02", label: "Clarify the product message" },
+                  { code: "03", label: "Choose growth priorities" },
+                  { code: "04", label: "Measure what matters" },
                 ].map((item) => (
                   <div key={item.code}>
                     <span className="font-mono text-[10px] text-bronze-light">
@@ -130,10 +123,10 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-4 border-b border-navy/12 pb-6 sm:flex-row sm:items-end">
             <div>
               <p className="eyebrow text-bronze">
-                Verified Professional Snapshot
+                At a glance
               </p>
               <h2 id="credibility-heading" className="mt-2 text-2xl sm:text-3xl">
-                Analytical foundation. Commercial execution. Zero inflated claims.
+                A practical mix of research, positioning, and growth strategy.
               </h2>
             </div>
             <Link
@@ -171,7 +164,7 @@ export default function HomePage() {
                 Organizations &amp; Operating Context
               </span>
               <span className="font-mono text-[11px] text-bronze">
-                [VERIFIED CAREER LEDGER]
+                Experience & operating context
               </span>
             </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -223,7 +216,7 @@ export default function HomePage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link href="/about" className="btn-secondary-dark">
-                  <span>Read Full Story &amp; Background</span>
+                  <span>About Emmanuel</span>
                   <ArrowRight className="h-4 w-4 text-bronze" aria-hidden="true" />
                 </Link>
                 <a
@@ -276,7 +269,7 @@ export default function HomePage() {
                 id="expertise-heading"
                 className="mt-3 text-3xl sm:text-4xl lg:text-[2.65rem]"
               >
-                Six interconnected disciplines built to turn insight into growth.
+                Practical support across research, positioning, launches, and growth.
               </h2>
             </div>
             <div className="max-w-md">
@@ -377,26 +370,24 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="eyebrow text-bronze">
-                Featured Projects &amp; Case Studies
+                Selected work
               </p>
               <h2
                 id="projects-heading"
                 className="mt-3 text-3xl sm:text-4xl lg:text-[2.65rem]"
               >
-                Real work, documented methods, and explicit boundaries.
+                Examples of how I approach product and growth challenges.
               </h2>
             </div>
             <div className="max-w-md">
               <p className="text-sm leading-relaxed text-ink-secondary">
-                Each case file separates completed audits, ongoing roles, and
-                diagnostic systems—stating both what the evidence showed and
-                where measurement stops.
+                Explore selected projects and see the questions, approach, and learning behind each one.
               </p>
               <Link
                 href="/case-studies"
                 className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy hover:text-bronze"
               >
-                <span>View all 6 Case Files &amp; Interactive Audit Tool</span>
+                <span>Explore all projects</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -550,18 +541,16 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <p className="eyebrow text-bronze">
-              Insights &amp; Thought Leadership
+              Notes &amp; ideas
             </p>
             <h2
               id="insights-heading"
               className="mt-3 text-3xl sm:text-4xl lg:text-[2.65rem]"
             >
-              Field notes on positioning, search discovery, and growth economics.
+              Thoughts on customers, product positioning, and growth.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
-              Practical lessons drawn from real audits, campaign reviews, and BI
-              engagements—written for founders and operators who prefer clear
-              reasoning over marketing clichés.
+              Short, practical notes for people building and growing products.
             </p>
           </div>
 
@@ -583,20 +572,17 @@ export default function HomePage() {
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
             <div>
               <p className="eyebrow text-bronze">
-                Credibility &amp; Operating Standards
+                How I work
               </p>
               <h2
                 id="verification-heading"
                 className="mt-3 text-3xl sm:text-4xl"
               >
-                Proof over fabricated praise: how every deliverable is held
+                Clear recommendations, with the evidence behind them.
                 accountable.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                You will not find anonymous quote cards or unverifiable
-                &ldquo;340% growth&rdquo; banners here. Credibility is earned
-                by showing exact methods, naming sample boundaries, and
-                connecting every recommendation to checkable evidence.
+                I make assumptions visible, connect recommendations to evidence, and explain what the available information can—and cannot—show.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
