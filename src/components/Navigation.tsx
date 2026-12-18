@@ -17,9 +17,8 @@ const NAV_LINKS = [
 
 export default function Navigation() {
   const pathname = usePathname();
-  const [openForPathname, setOpenForPathname] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const mobileOpen = openForPathname === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -29,9 +28,13 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenForPathname(null);
+      if (e.key === "Escape") setMobileOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -118,9 +121,7 @@ export default function Navigation() {
 
           <button
             type="button"
-            onClick={() =>
-              setOpenForPathname((prev) => (prev === pathname ? null : pathname))
-            }
+            onClick={() => setMobileOpen((isOpen) => !isOpen)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -154,7 +155,7 @@ export default function Navigation() {
                     <Link
                       href={link.href}
                       aria-current={isActive ? "page" : undefined}
-                      onClick={() => setOpenForPathname(null)}
+                      onClick={() => setMobileOpen(false)}
                       className={`flex items-center justify-between py-3.5 text-base font-medium ${
                         isActive ? "font-semibold text-navy" : "text-ink-secondary"
                       }`}
