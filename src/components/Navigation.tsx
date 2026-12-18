@@ -175,7 +175,7 @@ export default function Navigation() {
             <div className="mt-5 flex flex-col gap-3 border-t border-navy/10 pt-5">
               <Link
                 href="/contact"
-                onClick={() => setOpenForPathname(null)}
+                onClick={() => setMobileOpen(false)}
                 className="btn-primary-dark w-full justify-center"
               >
                 <span>Let&apos;s Work Together</span>
